@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ink wuxia seal">
+  <rect width="64" height="64" rx="12" fill="#15110d" />
+  <path
+    d="M16 16h32v32H16z"
+    fill="#8d1f1f"
+    stroke="#f2d49b"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M22 39c7-14 14-18 22-17-8 3-13 9-15 18 5-5 11-7 16-6-7 3-11 7-14 13"
+    fill="none"
+    stroke="#f9ead0"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

@@ -1,0 +1,2 @@
+# Store bulky archive handoffs through Git LFS if they are ever committed.
+*.zip filter=lfs diff=lfs merge=lfs -text

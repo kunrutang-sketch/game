@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>墨影江湖</title>
+    <script>
+      (() => {
+        const isRightButtonEvent = (event) => event.button === 2 || (event.buttons & 2) === 2;
+        const consume = (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          event.stopImmediatePropagation();
+          return false;
+        };
+        const consumeRightButton = (event) => {
+          if (isRightButtonEvent(event)) return consume(event);
+          return true;
+        };
+        const options = { capture: true, passive: false };
+        const add = (target) => {
+          if (!target || target.__inkWuxiaMouseGestureSuppressed) return;
+          target.__inkWuxiaMouseGestureSuppressed = true;
+          target.addEventListener("contextmenu", consume, options);
+          target.addEventListener("dragstart", consume, options);
+          target.addEventListener("selectstart", consume, options);
+          target.addEventListener("auxclick", consumeRightButton, options);
+          target.addEventListener("mousedown", consumeRightButton, options);
+          target.addEventListener("mouseup", consumeRightButton, options);
+          target.addEventListener("mousemove", consumeRightButton, options);
+          target.addEventListener("pointerdown", consumeRightButton, options);
+          target.addEventListener("pointerup", consumeRightButton, options);
+          target.addEventListener("pointermove", consumeRightButton, options);
+        };
+        const install = () => {
+          add(window);
+          add(document);
+          add(document.documentElement);
+          add(document.body);
+          add(document.getElementById("game"));
+        };
+        install();
+        document.oncontextmenu = consume;
+        window.__inkWuxiaSuppressBrowserGestures = install;
+        document.addEventListener("DOMContentLoaded", install, { once: true });
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="game"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

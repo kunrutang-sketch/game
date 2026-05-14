@@ -1,0 +1,10 @@
+{
+  "name": "@ink-wuxia/authoritative-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cd .. && npm.cmd run server:dev",
+    "test": "cd .. && npm.cmd test -- src\\server\\__tests__\\authoritativeMatch.test.ts src\\server\\__tests__\\roomServer.test.ts",
+    "typecheck": "cd .. && npm.cmd run typecheck"
+  }
+}

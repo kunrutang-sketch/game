@@ -1,0 +1,17 @@
+node_modules/
+dist/
+output/
+test-results/
+# Large game art/audio resources are backed up outside Git.
+public/assets/
+*.log
+.env
+.env.*
+!.env.example
+.arts/
+.codeartsdoer/
+.vscode/
+.idea/
+*.tsbuildinfo
+.time-check-server
+.enemy-attack-server
